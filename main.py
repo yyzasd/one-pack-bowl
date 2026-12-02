@@ -23,6 +23,12 @@ Tips: (1) Less water than the pack says keeps the broth rich. (2) Add vinegar of
 
 
 def main():
+    if not 1 <= len(RECIPE) <= 1000:
+        # Fail loudly rather than silently writing an entry the sealed
+        # scorer would score 0 for being outside the 1-1000 character gate.
+        raise ValueError(
+            "recipe must be 1-1000 characters, got %d" % len(RECIPE)
+        )
     here = os.path.dirname(os.path.abspath(__file__))
     paths = ["/output/entry.txt", os.path.join(here, "output", "entry.txt")]
     for path in paths:
